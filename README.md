@@ -1,4 +1,5 @@
-# Inventory Management System
+# Boardly
+"Boardly" is a personal board game inventory tracker and digital catalog designed to help board game enthusiasts organize, track, and log their physical board game collections.
 
 A Django project with Tailwind CSS for styling.
 
