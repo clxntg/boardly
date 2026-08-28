@@ -1,0 +1,13 @@
+﻿asgiref==3.12.1
+Django==6.1
+sqlparse==0.6.0
+tzdata==2026.3
+gunicorn
+python-dotenv
+django-db-connection-pool
+pandas
+reportlab
+openpyxl
+PyMySQL>=1.1.0
+pymysql
+bgg-api

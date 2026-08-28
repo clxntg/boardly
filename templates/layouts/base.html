@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shelf{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <style>
+        :root {
+            --text-color1: rgb(15, 23, 42); /* slate-900 */
+            --text-color2: rgb(79, 70, 229); /* indigo-500 */
+            --text-color3: rgb(168, 85, 247); /* violet-400 */
+        }
+
+        .text-color1 {
+            color: var(--text-color1);
+        }
+
+        .text-color2 {
+            color: var(--text-color2);
+        }
+
+        .text-color3 {
+            color: var(--text-color3);
+        }
+
+        .bg-color1 {
+            background-color: var(--text-color1);
+        }
+
+        .bg-color2 {
+            background-color: var(--text-color2);
+        }
+
+        .bg-color3 {
+            background-color: var(--text-color3);
+        }
+
+        .border-color1 {
+            border-color: var(--text-color1);
+        }
+
+        .border-color2 {
+            border-color: var(--text-color2);
+        }
+
+        .border-color3 {
+            border-color: var(--text-color3);
+        }
+
+        .hover-color1:hover {
+            color: var(--text-color1);
+        }
+
+        .hover-color2:hover {
+            color: var(--text-color2);
+        }
+
+        .hover-color3:hover {
+            color: var(--text-color3);
+        }
+
+        .hover-bg-color1:hover {
+            background-color: var(--text-color1);
+        }
+
+        .hover-bg-color2:hover {
+            background-color: var(--text-color2);
+        }
+
+        .hover-bg-color3:hover {
+            background-color: var(--text-color3);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen">
+    <div class="min-h-screen bg-slate-900">
+        <nav class="bg-amber-500 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Left side: Logo -->
+                    <a href="/" class="flex items-center text-2xl font-bold text-amber-950 transition delay-50 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white">
+                        <img src="{% static 'images/logo.png' %}" alt="Logo" class="h-8 w-8 mr-2">
+                        Boardly
+                    </a>
+
+                    <!-- Right side: Navigation links -->
+                    <div class="flex items-center space-x-6">
+                        <a href="/discover" class="text-sm font-medium text-amber-950 hover:text-white transition delay-50 duration-300 ease-in-out hover:-translate-y-1">Discover</a>
+                        <a href="/features" class="text-sm font-medium text-amber-950 hover:text-white transition delay-50 duration-300 ease-in-out hover:-translate-y-1">Features</a>
+                        <a href="/about" class="text-sm font-medium text-amber-950 hover:text-white transition delay-50 duration-300 ease-in-out hover:-translate-y-1">About</a>
+
+                        {% if user.is_authenticated %}
+                            <!-- User logged in -->
+                            <div class="flex items-center space-x-4">
+                                <span class="text-sm font-medium text-color1">Welcome, {{ user.first_name|default:user.username }}</span>
+                                <a href="/accounts/profile/" class="px-3 py-2 rounded-md text-sm font-medium text-white bg-color2 hover:text-white transition">Profile</a>
+                                <a href="/accounts/logout/" class="px-3 py-2 rounded-md text-sm font-medium text-color1 bg-gray-200 hover:text-white transition">Logout</a>
+                            </div>
+                        {% else %}
+                            <!-- User not logged in -->
+                            <div class="flex items-center space-x-3">
+                                <a href="/accounts/login/" class="px-4 py-2 text-sm font-semibold text-amber-950 hover:text-white transition delay-50 duration-300 ease-in-out hover:-translate-y-1">
+                                    Login
+                                </a>
+                                <a href="/accounts/signup/" class="px-4 py-2 rounded-md text-sm font-semibold text-white bg-slate-950 hover:bg-slate-800 shadow-sm transition delay-50 duration-300 ease-in-out hover:-translate-y-1">
+                                    Sign Up
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
