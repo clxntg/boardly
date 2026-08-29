@@ -21,6 +21,9 @@ from tracker import views
 
 urlpatterns = [
     path('', HomeView.as_view(), name='home'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('library/', views.library, name='library'),
+    path('records/', views.records, name='records'),
     path('accounts/login/', CustomLoginView.as_view(), name='login'),
     path('accounts/logout/', CustomLogoutView.as_view(), name='logout'),
     path('accounts/signup/', SignUpView.as_view(), name='signup'),

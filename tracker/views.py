@@ -1,8 +1,10 @@
 from django.shortcuts import render
+from django.views.generic import TemplateView
+from django.utils.decorators import method_decorator
+from django.contrib.auth.decorators import login_required
 from boardgamegeek import BGGClient
 import json
 
-# Create your views here.
 def discover(request):
     board_games = {
         'Top-selling': [
@@ -38,3 +40,23 @@ def discover(request):
     # print(f"Year Published: {game.year}")
     # print(f"Average Rating: {game.rating_average}")
     return render(request, 'discover.html', {"board_games": board_games})
+
+@login_required
+def dashboard(request):
+    return render(request, 'dashboard.html', {})
+
+
+@login_required
+def library(request):
+    context = {
+        'user_games': []  # Placeholder for user's game collection
+    }
+    return render(request, 'library.html', context)
+
+
+@login_required
+def records(request):
+    context = {
+        'game_records': []  # Placeholder for game play records
+    }
+    return render(request, 'records.html', context)

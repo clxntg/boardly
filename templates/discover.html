@@ -3,124 +3,200 @@
 {% block title %}Discovery - Boardly{% endblock %}
 
 {% block content %}
-<div class="py-8">
-    <div class="bg-slate-600 rounded-lg shadow-md p-6 mb-8">
-        <section id="header" class="pb-9">
-            <h1 class="text-6xl font-bold text-white mb-2">Discover</h1>
-            <p class="text-gray-300 text-lg">
-                Explore a queue of top-selling, new, and recommended titles.
+<div class="py-12 px-4 sm:px-0">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-xl shadow-2xl p-12 mb-12">
+        <section id="header">
+            <h1 class="text-5xl sm:text-7xl font-bold text-white mb-4">Discover</h1>
+            <p class="text-indigo-100 text-lg sm:text-xl max-w-2xl">
+                Explore our curated collection of top-selling, new, and recommended board games. Find your next favorite game!
             </p>
         </section>
+    </div>
 
-        {% for category, games in board_games.items %}
-        <section id="{{ category|lower }}" class="mb-12">
-            <div class="mb-6">
-                <h2 class="text-3xl font-bold text-white capitalize">{{ category }}</h2>
-                <p class="text-gray-600 text-sm mt-1">Swipe to explore more</p>
+    {% for category, games in board_games.items %}
+    <section id="{{ category|lower }}" class="mb-16">
+        <!-- Category Header -->
+        <div class="mb-8 flex items-center justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 capitalize">{{ category }}</h2>
+                </div>
+                <p class="text-slate-600 text-sm">← Scroll to explore →</p>
             </div>
+        </div>
 
-            <!-- Horizontal Snap Scroll Container -->
-            <div class="snap-x snap-mandatory overflow-x-auto scroll-smooth pb-4 -mx-6 px-6 scroll-container" style="scroll-behavior: smooth;">
-                <div class="flex gap-4 min-w-min">
-                    {% if games %}
-                        {% for game in games %}
-                        <div class="snap-center snap-always shrink-0 w-64">
-                            <div class="bg-white rounded-lg shadow-lg hover:shadow-xl overflow-hidden h-full flex flex-col hover:scale-105 transition-all duration-300">
-                                <!-- Game Image -->
-                                <div class="relative bg-gradient-to-br from-color2 to-color3 h-48 flex items-center justify-center overflow-hidden">
-                                    {% if game.image %}
-                                        <img src="{{ game.image }}" alt="{{ game.name }}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
-                                    {% else %}
-                                        <div class="text-white text-center">
-                                            <div class="text-5xl mb-2">🎲</div>
-                                            <p class="text-sm">No image</p>
+        <!-- Horizontal Snap Scroll Container -->
+        <div class="snap-x snap-mandatory overflow-x-auto scroll-smooth pb-4 scroll-container" style="scroll-behavior: smooth;">
+            <div class="flex gap-6 min-w-min">
+                {% if games %}
+                    {% for game in games %}
+                    <div class="snap-center snap-always shrink-0 w-64 md:w-72">
+                        <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl overflow-hidden h-full flex flex-col transition-all duration-300 hover:translate-y-[-4px] group">
+                            <!-- Game Image Container -->
+                            <div class="relative bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 h-56 flex items-center justify-center overflow-hidden">
+                                {% if game.image %}
+                                    <img src="{{ game.image }}" alt="{{ game.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                {% else %}
+                                    <div class="text-white text-center">
+                                        <div class="text-6xl mb-3">🎲</div>
+                                        <p class="text-sm font-medium">No image available</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Game Info -->
+                            <div class="p-5 grow flex flex-col">
+                                <h3 class="text-lg font-bold text-slate-900 mb-2 line-clamp-2 group-hover:text-indigo-600 transition-colors">{{ game.name }}</h3>
+
+                                {% if game.description %}
+                                    <p class="text-slate-600 text-sm mb-4 line-clamp-2 flex-grow">{{ game.description }}</p>
+                                {% endif %}
+
+                                <!-- Game Details -->
+                                <div class="space-y-2 mb-4 text-sm text-slate-600">
+                                    {% if game.players %}
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-lg">👥</span>
+                                            <span>{{ game.players }} players</span>
+                                        </div>
+                                    {% endif %}
+
+                                    {% if game.duration %}
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-lg">⏱️</span>
+                                            <span>{{ game.duration }} min</span>
                                         </div>
                                     {% endif %}
                                 </div>
 
-                                <!-- Game Info -->
-                                <div class="p-4 grow flex flex-col">
-                                    <h3 class="text-lg font-bold text-color1 mb-2 line-clamp-2">{{ game.name }}</h3>
-
-                                    {% if game.description %}
-                                        <p class="text-gray-600 text-sm mb-3 line-clamp-2">{{ game.description }}</p>
-                                    {% endif %}
-
-                                    <div class="mt-auto">
-                                        {% if game.players %}
-                                            <p class="text-xs text-gray-500 mb-2">👥 {{ game.players }} players</p>
-                                        {% endif %}
-
-                                        {% if game.duration %}
-                                            <p class="text-xs text-gray-500 mb-3">⏱️ {{ game.duration }} min</p>
-                                        {% endif %}
-
-                                        <button class="w-full bg-color2 hover:bg-color3 text-white font-semibold py-2 rounded-md transition-colors duration-200">
-                                            View Details
-                                        </button>
-                                    </div>
-                                </div>
+                                <button class="w-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-semibold py-2.5 rounded-lg transition-all duration-200 active:scale-95">
+                                    View Details
+                                </button>
                             </div>
                         </div>
-                        {% endfor %}
-                    {% else %}
-                        <div class="w-full py-12 text-center">
-                            <p class="text-gray-500 text-lg">No games in this category</p>
-                        </div>
-                    {% endif %}
-                </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="w-full py-16 text-center">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <p class="text-slate-500 text-lg font-medium">No games in this category yet</p>
+                    </div>
+                {% endif %}
             </div>
-        </section>
-        {% endfor %}
-    </div>
+        </div>
+    </section>
+    {% endfor %}
 </div>
 
 <style>
     /* Smooth horizontal scrolling */
     .snap-x {
         -webkit-overflow-scrolling: touch;
+        scroll-padding-inline: 1rem;
     }
 
-    /* Hide scrollbar but keep functionality */
+    /* Stylish scrollbar */
     .snap-x::-webkit-scrollbar {
-        height: 6px;
+        height: 8px;
     }
 
     .snap-x::-webkit-scrollbar-track {
-        background: #f1f5f9;
+        background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
         border-radius: 10px;
     }
 
     .snap-x::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
+        background: linear-gradient(180deg, #818cf8 0%, #a855f7 100%);
         border-radius: 10px;
+        box-shadow: 0 0 6px rgba(129, 140, 248, 0.3);
     }
 
     .snap-x::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
+        background: linear-gradient(180deg, #6366f1 0%, #9333ea 100%);
+        box-shadow: 0 0 10px rgba(129, 140, 248, 0.5);
+    }
+
+    /* Smooth scroll behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Card animations */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    section {
+        animation: slideIn 0.6s ease-out forwards;
+    }
+
+    section:nth-child(n+2) {
+        animation-delay: 0.1s;
     }
 </style>
 
 <script>
-    // Enable mouse wheel scrolling for horizontal scroll containers
     document.addEventListener('DOMContentLoaded', function() {
         const scrollContainers = document.querySelectorAll('.scroll-container');
 
         scrollContainers.forEach(container => {
+            // Mouse wheel scrolling
             container.addEventListener('wheel', function(event) {
-                // Prevent default vertical scroll behavior
                 event.preventDefault();
-
-                // Scroll horizontally based on wheel direction
-                const scrollAmount = 300; // pixels to scroll
-                if (event.deltaY > 0) {
-                    // Scroll right
-                    this.scrollLeft += scrollAmount;
-                } else {
-                    // Scroll left
-                    this.scrollLeft -= scrollAmount;
-                }
+                const scrollAmount = 400;
+                this.scrollLeft += event.deltaY > 0 ? scrollAmount : -scrollAmount;
             }, { passive: false });
+
+            // Touch drag scrolling (for mobile)
+            let isDown = false;
+            let startX;
+            let scrollLeftStart;
+
+            container.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - container.offsetLeft;
+                scrollLeftStart = container.scrollLeft;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                isDown = false;
+            });
+
+            container.addEventListener('mouseup', () => {
+                isDown = false;
+            });
+
+            container.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - container.offsetLeft;
+                const walk = (x - startX) * 1;
+                container.scrollLeft = scrollLeftStart - walk;
+            });
+        });
+
+        // Smooth scroll indicator
+        scrollContainers.forEach(container => {
+            container.addEventListener('scroll', function() {
+                const isAtStart = this.scrollLeft === 0;
+                const isAtEnd = this.scrollLeft >= this.scrollWidth - this.clientWidth - 10;
+
+                if (isAtStart) {
+                    this.style.opacity = '1';
+                }
+                if (isAtEnd) {
+                    this.style.opacity = '1';
+                }
+            });
         });
     });
 </script>
